@@ -14,6 +14,7 @@ so new mods arrive on their own.
 
 ## Mods
 
+[Cladding](https://github.com/josh-tf/cladding),
 [Hyperbelt](https://github.com/josh-tf/hyperbelt),
 [Hyperdepot](https://github.com/josh-tf/hyperdepot),
 [Hyperdrones](https://github.com/josh-tf/hyperdrones),
@@ -32,4 +33,4 @@ so new mods arrive on their own.
 - Mods you installed with Satisfactory Mod Manager are skipped. To switch one over, remove it there first.
 - In multiplayer, everyone needs the same mod versions, including the server. This script only updates your game.
 - It only downloads from `github.com/josh-tf`, and checks each mod against the checksum GitHub lists for it.
-- GitHub allows 60 checks an hour, which is about six runs with every mod on.
+- GitHub allows 60 checks an hour, which is about five runs with every mod on.

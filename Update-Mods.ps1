@@ -8,6 +8,7 @@ $GameFolder = 'C:\Program Files (x86)\Steam\steamapps\common\Satisfactory'
 
 # $true = install it and keep it up to date. $false = leave it alone (nothing is ever removed).
 $Mods = [ordered]@{
+    Cladding          = $true
     Hyperbelt         = $true
     Hyperdepot        = $true
     Hyperdrones       = $true
