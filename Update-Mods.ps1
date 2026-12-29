@@ -26,6 +26,7 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'  # Hides PowerShell's own progress bars: we draw ours.
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
+if (-not $selfUpdated) {
 Write-Host @'
     __  ___          __        __  __          __      __
    /  |/  /___  ____/ /____   / / / /___  ____/ /___ _/ /____  _____
@@ -35,6 +36,7 @@ Write-Host @'
                                 /_/
 '@ -ForegroundColor DarkYellow
 Write-Host "  Satisfactory mods by josh-tf  |  github.com/josh-tf`n" -ForegroundColor DarkGray
+}
 
 function Stop-Updater($Message) { Write-Host "  $Message" -ForegroundColor Red; exit 1 }
 
@@ -73,6 +75,41 @@ function Save-Download($Url, $File, $Mod, $Size) {
     finally {
         if ($out) { $out.Dispose() }
         $response.Dispose()
+    }
+}
+
+# Replaces this script with the newest one from GitHub, keeping the settings above. Returns $true if it changed.
+function Update-Self {
+    $current = [IO.File]::ReadAllText($PSCommandPath) -replace "`r"
+    $latest = (Invoke-RestMethod 'https://raw.githubusercontent.com/josh-tf/satisfactory-mods-updater/main/Update-Mods.ps1' -UseBasicParsing) -replace "`r|^\uFEFF"
+
+    # In a -replace replacement, $$ is a plain $.
+    $folder = "'$($GameFolder -replace "'", "''")'" -replace '\$', '$$$$'
+    $latest = $latest -replace '(?m)^\$GameFolder = .*$', "`$`$GameFolder = $folder"
+    foreach ($mod in $Mods.Keys) {
+        $value = if ($Mods[$mod]) { 'true' } else { 'false' }
+        $latest = $latest -replace "(?m)^(\s*$([regex]::Escape($mod))\s*=\s*)\`$(true|false)", "`${1}`$`$$value"
+    }
+    if ($latest -ceq $current) { return $false }
+
+    $errors = $null
+    [void][Management.Automation.Language.Parser]::ParseInput($latest, [ref]$null, [ref]$errors)
+    if ($errors -or $latest -notmatch '(?m)^\$GameFolder = ') { throw 'the download is not a working script' }
+
+    # Windows PowerShell only reads UTF-8 correctly with a byte order mark.
+    [IO.File]::WriteAllText("$PSCommandPath.new", ($latest -replace "`n", "`r`n"), (New-Object Text.UTF8Encoding $true))
+    Move-Item -LiteralPath "$PSCommandPath.new" -Destination $PSCommandPath -Force
+    return $true
+}
+
+# The new copy, started from here, sees $selfUpdated and does not check again. A git clone updates with git instead.
+if (-not $selfUpdated -and -not (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.git'))) {
+    try { $selfUpdated = Update-Self }
+    catch { Write-Host "  Could not update this script, carrying on with this copy: $($_.Exception.Message)`n" -ForegroundColor Yellow }
+    if ($selfUpdated) {
+        Write-Host "  This script was updated. Your settings were kept.`n" -ForegroundColor Green
+        & $PSCommandPath
+        exit $LASTEXITCODE
     }
 }
 

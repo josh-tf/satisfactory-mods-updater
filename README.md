@@ -9,7 +9,8 @@ A small PowerShell script that installs and updates my Satisfactory mods from th
 3. Open `Update-Mods.ps1` in Notepad. Set `$GameFolder`, and set any mod you don't want to `$false`.
 4. Close the game and double-click `Update-Mods.bat`.
 
-Run `Update-Mods.bat` again whenever you want to update.
+Run `Update-Mods.bat` again whenever you want to update. The script updates itself first and keeps your settings,
+so new mods arrive on their own.
 
 ## Mods
 
@@ -26,8 +27,9 @@ Run `Update-Mods.bat` again whenever you want to update.
 
 ## Good to know
 
+- New mods are installed unless you set them to `$false`. Any other edits you make to the script are replaced when it updates.
 - `$false` leaves a mod alone. The script never removes one.
 - Mods you installed with Satisfactory Mod Manager are skipped. To switch one over, remove it there first.
 - In multiplayer, everyone needs the same mod versions, including the server. This script only updates your game.
-- It only downloads from `github.com/josh-tf`, and checks each file against the checksum GitHub lists for it.
+- It only downloads from `github.com/josh-tf`, and checks each mod against the checksum GitHub lists for it.
 - GitHub allows 60 checks an hour, which is about six runs with every mod on.
