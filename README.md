@@ -23,6 +23,7 @@ so new mods arrive on their own.
 [Hyperpipes](https://github.com/josh-tf/hyperpipes),
 [Hyperspawner](https://github.com/josh-tf/hyperspawner),
 [Hyperstorage](https://github.com/josh-tf/hyperstorage),
+[Hypertrains](https://github.com/josh-tf/hypertrains),
 [Hypertweaks](https://github.com/josh-tf/hypertweaks),
 [Teleport Logistics](https://github.com/josh-tf/teleport-logistics)
 
