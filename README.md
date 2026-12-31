@@ -15,6 +15,7 @@ so new mods arrive on their own.
 ## Mods
 
 [Cladding](https://github.com/josh-tf/cladding),
+[Factory Vibecoder](https://github.com/josh-tf/factory-vibecoder) (off by default),
 [Hyperbelt](https://github.com/josh-tf/hyperbelt),
 [Hyperdepot](https://github.com/josh-tf/hyperdepot),
 [Hyperdrones](https://github.com/josh-tf/hyperdrones),
@@ -29,7 +30,7 @@ so new mods arrive on their own.
 
 ## Good to know
 
-- New mods are installed unless you set them to `$false`. Any other edits you make to the script are replaced when it updates.
+- New mods are installed unless you set them to `$false`. Factory Vibecoder, which puts an AI in the game, starts as `$false`: set it to `$true` if you want it. Any other edits you make to the script are replaced when it updates.
 - `$false` leaves a mod alone. The script never removes one.
 - Mods you installed with Satisfactory Mod Manager are skipped. To switch one over, remove it there first.
 - In multiplayer, everyone needs the same mod versions, including the server. This script only updates your game.

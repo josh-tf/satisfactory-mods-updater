@@ -9,6 +9,7 @@ $GameFolder = 'C:\Program Files (x86)\Steam\steamapps\common\Satisfactory'
 # $true = install it and keep it up to date. $false = leave it alone (nothing is ever removed).
 $Mods = [ordered]@{
     Cladding          = $true
+    FactoryVibecoder  = $false  # An AI in your factory. Off unless you want it.
     Hyperbelt         = $true
     Hyperdepot        = $true
     Hyperdrones       = $true
@@ -146,8 +147,8 @@ foreach ($mod in $Mods.Keys) {
         $plugin = Join-Path $dest "$mod.uplugin"
         if (Test-Path -LiteralPath $plugin) { $installed = (Get-Content -LiteralPath $plugin -Raw | ConvertFrom-Json).SemVersion }
 
-        # Repos are named after the mod, apart from this one.
-        $repo = if ($mod -eq 'TeleportLogistics') { 'teleport-logistics' } else { $mod.ToLower() }
+        # Repos are named after the mod, apart from these.
+        $repo = switch ($mod) { 'TeleportLogistics' { 'teleport-logistics' } 'FactoryVibecoder' { 'factory-vibecoder' } default { $mod.ToLower() } }
         $release = Invoke-RestMethod "https://api.github.com/repos/josh-tf/$repo/releases/latest" -UseBasicParsing
         $latest = $release.tag_name.TrimStart('v')
 
