@@ -18,6 +18,7 @@ $Mods = [ordered]@{
     Hyperpipes        = $true
     Hyperspawner      = $true
     Hyperstorage      = $true
+    Hypertool         = $true
     Hypertrains       = $true
     Hypertweaks       = $true
     TeleportLogistics = $true
